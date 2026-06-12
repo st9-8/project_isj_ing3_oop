@@ -1,3 +1,4 @@
+
 # SIMNet — Simulateur de Réseau Intelligent
 
 > Projet de groupe — Programmation Orientée Objet en Python
@@ -5,137 +6,75 @@
 
 ---
 
-## Description
+## 📖 Description
 
-Ce dépôt est le point de départ officiel du projet **SIMNet**, donné aux étudiants
-de 3ème année Génie Télécom & Réseaux dans le cadre du cours de Programmation Orientée
-Objet en Python.
+Ce dépôt contient le projet **SIMNet** développé par le **Groupe 6**. 
+Il s'agit d'un simulateur de réseau d'entreprise entièrement orienté objet développé en Python. Il permet de modéliser une topologie réseau, de faire circuler des paquets entre équipements, d'en assurer la sécurité via un firewall, et d'en superviser le fonctionnement grâce à un moniteur réseau.
 
-**SIMNet** est un simulateur de réseau d'entreprise entièrement orienté objet. Il permet
-de modéliser une topologie réseau, de faire circuler des paquets entre équipements,
-d'en assurer la sécurité via un firewall, et d'en superviser le fonctionnement grâce
-à un moniteur réseau.
+Ce projet met en pratique les concepts avancés de la POO : héritage, encapsulation, polymorphisme et séparation des responsabilités.
 
 ---
 
-## Structure attendue du projet
+## 🚀 État d'avancement (Modules)
 
-Chaque groupe doit organiser son code selon la structure suivante :
+Le projet est désormais entièrement finalisé et tous les modules sont opérationnels :
 
-```
-project_isj_ing3_oop/
+* ✅ **1 — Modélisation et Topologie (Terminé)** : Implémentation des classes réseau de base héritant de la classe `Equipement` (`Routeur`, `Switch`, `Serveur`, `Firewalls`, `PointAccesWifi`, `Client`) et gestion de la topologie globale.
+* ✅ **2 — Sécurité et Filtrage (Terminé)** : Mise en place de la classe `GestionnaireFirewall` avec système d'authentification, règles de filtrage (`RegleFiltrage`) et historique horodaté (`JournalSecurite`).
+* ✅ **3 — Interface CLI Centrale (Terminé)** : Point d'entrée `main.py` fonctionnel avec un menu console interactif pour orchestrer l'ensemble de l'application.
+* ✅ **4 — Trafic et Paquets (Terminé)** : Modélisation complète des paquets de données et simulation des flux de communication à travers le réseau.
+* ✅ **5 — Surveillance / Moniteur (Terminé)** : Collecte en temps réel des statistiques d'équipements, gestion des métriques et rapports de supervision.
+
+---
+
+## 📂 Structure du projet
+
+```text
+project_isj_ing3_oop-group_6/
 │
-├── src/
-│   ├── equipements.py      # Classes des équipements réseau
-│   ├── topologie.py        # Topologie et liens
-│   ├── paquets.py          # Paquet et simulation de trafic
-│   ├── securite.py         # Firewall, règles, journal
-│   ├── moniteur.py         # Moniteur réseau et rapports
-│   └── main.py             # Point d'entrée et menu interactif
+├── Equipements.py      # Classes des équipements réseau (Routeur, Switch, etc.)
+├── Topologie.py        # Gestion de la topologie globale et des liens physiques/logiques
+├── Securite.py         # Logique du Firewall, règles de filtrage et journalisation
+├── Paquets.py          # Modélisation et simulation de trafic des paquets
+├── Moniteur.py         # Tableau de bord, statistiques et rapports de supervision
+├── main.py             # Point d'entrée de l'application et menu interactif CLI
 │
-├── rapport.pdf             # Rapport technique du groupe
-└── README.md               # Ce fichier (à compléter par le groupe)
+└── README.md           # Description et documentation du projet
+
 ```
 
 ---
 
-## Lancement
+## 🛠️ Installation et Exécution
+
+**Prérequis :** Python 3.8 ou supérieur. Aucune dépendance externe (librairies standard uniquement, notamment `ipaddress` et `datetime`).
+
+Pour lancer le simulateur interactif :
 
 ```bash
-python src/main.py
+python main.py
+
 ```
 
-> Python 3.8+ requis. Aucune dépendance externe.
+Une fois dans le menu, vous pouvez utiliser l'option `1` pour charger une architecture réseau préconfigurée afin de tester rapidement le programme.
 
 ---
 
-##  Workflow de soumission
+## 👥 Équipe du Projet (Groupe 6)
 
-### 1. Forker le dépôt
+| Nom & Prénom | Rôle principal sur le code |
+| --- | --- |
+| **MVOGO PASSO Erwyne Evrard** | Intégration globale, Interface Menu CLI (`main.py`) |
+| **KENGNE TAKOUMBO Ange Naomy** | Modélisation réseau, POO & Architecture globale |
+| **NDJOMO MELINGUI Emilienne Christelle** | Module Trafic & Routage (`Paquets.py`) |
+| **BESSIKE TCHEUFFA Samuel Leonard** | Module Supervision (`Moniteur.py`) |
 
-Cliquer sur **Fork** en haut à droite de cette page.
-Un seul membre du groupe effectue le fork.
+---
 
-### 2. Cloner le fork
+## 🎓 Cadre Académique
 
-```bash
-git clone https://github.com/<votre-compte>/project_isj_ing3_oop.git
-cd project_isj_ing3_oop
+* **Examinateur :** M. Stephane Fedim
+* **Institution :** Institut Saint Jean - Parcours Ingénieur (Génie Télécom & Réseaux)
+* **Semestre :** Semestre 2
+
 ```
-
-### 3. Créer la branche du groupe
-
-Le nom de branche doit correspondre **exactement** à votre numéro de groupe :
-
-```bash
-git checkout -b group_1   # adapter : group_1, group_2, group_3 ...
-```
-
-### 4. Développer et committer régulièrement
-
-```bash
-git add .
-git commit -m "feat: ajout de la classe Routeur et de la topologie"
-git push origin group_1
-```
-
-> Un historique de commits régulier est attendu. Un seul commit massif
-> en fin de semaine sera pénalisé.
-
-### 5. Ouvrir une Merge Request
-
-Depuis votre fork, ouvrir une **Merge Request** vers la branche `main` du
-dépôt officiel `st9-8/project_isj_ing3_oop`.
-
-- **Titre :** `[Groupe X] SIMNet — NomDuGroupe`
-- **Description :** fonctionnalités implémentées, noms des membres, remarques éventuelles
-
-> Ne pas merger la Merge Request vous-même. Elle sera consultée et validée
-> par l'examinateur lors de la correction.
-
----
-
-## Modules fonctionnels
-
-| Module | Description |
-|--------|-------------|
-| 1 — Modélisation | Équipements réseau, topologie, liens |
-| 2 — Trafic | Paquets, routage saut par saut, statistiques |
-| 3 — Sécurité | Firewall, règles de filtrage, journal horodaté |
-| 4 — Surveillance | Moniteur réseau, métriques, export rapport |
-| 5 — Interface | Menu console interactif |
-
----
-
-## Groupes
-
-| Branche | Groupe | Membres |
-|---------|--------|---------|
-| `group_1` | — | — |
-| `group_2` | — | — |
-| `group_3` | — | — |
-| `group_4` | — | — |
-| `group_5` | — | — |
-
-> Ce tableau sera mis à jour par l'examinateur au démarrage du projet.
-
----
-
-## Évaluation
-
-| Critère | Points |
-|---------|--------|
-| Fonctionnement du simulateur | 6 |
-| Qualité de la modélisation POO | 5 |
-| Couverture des concepts du cours | 4 |
-| Rapport technique | 3 |
-| Soutenance et maîtrise individuelle | 2 |
-| **Total** | **20** |
-
----
-
-##  Examinateur
-
-**M. Stephane Fedim**  
-Institut Saint Jean - Parcours Ingénieur
-Année académique 2025-2026 · Semestre 2
