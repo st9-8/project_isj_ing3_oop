@@ -1,141 +1,138 @@
-# SIMNet — Simulateur de Réseau Intelligent
+# SIMNet — Simulateur de Réseau Intelligent en Python
 
 > Projet de groupe — Programmation Orientée Objet en Python
-> **INGÉNIEUR 3 SRT** · Institut Saint Jean · Année académique 2025-2026
+> INGÉNIEUR 3 SRT — Institut Saint Jean — Année académique 2025/2026
 
 ---
 
-## Description
+## Membres du groupe
 
-Ce dépôt est le point de départ officiel du projet **SIMNet**, donné aux étudiants
-de 3ème année Génie Télécom & Réseaux dans le cadre du cours de Programmation Orientée
-Objet en Python.
-
-**SIMNet** est un simulateur de réseau d'entreprise entièrement orienté objet. Il permet
-de modéliser une topologie réseau, de faire circuler des paquets entre équipements,
-d'en assurer la sécurité via un firewall, et d'en superviser le fonctionnement grâce
-à un moniteur réseau.
+| N° | Nom et Prénom     | Rôle                                            |
+|----|-------------------|-------------------------------------------------|
+| 1  | Tsala Yannick     | Chef de projet — Module 1 (Modélisation réseau) |
+| 2  | Selihe Emmanuel   | Module 2 (Simulation de trafic)                 |
+| 3  | Ngassa Bradley    | Module 3 (Sécurité & Filtrage)                  |
+| 4  | Aissatou Bintou   | Module 4 (Surveillance & Rapports)              |
+| 5  | Sarr Salif        | Module 5 (Interface console)                    |
 
 ---
 
-## Structure attendue du projet
+## Description du projet
 
-Chaque groupe doit organiser son code selon la structure suivante :
+SIMNet est un **simulateur de réseau d'entreprise entièrement orienté objet**, développé en Python 3.
+Il permet de modéliser une infrastructure réseau, d'y faire circuler des données, d'en assurer la sécurité et d'en superviser le fonctionnement.
+
+---
+
+## Structure du projet
 
 ```
 project_isj_ing3_oop/
 │
 ├── src/
-│   ├── equipements.py      # Classes des équipements réseau
-│   ├── topologie.py        # Topologie et liens
-│   ├── paquets.py          # Paquet et simulation de trafic
-│   ├── securite.py         # Firewall, règles, journal
-│   ├── moniteur.py         # Moniteur réseau et rapports
-│   └── main.py             # Point d'entrée et menu interactif
+│   ├── equipements.py   # Classes des équipements réseau
+│   ├── topologie.py     # Topologie et liens entre équipements
+│   ├── paquets.py       # Paquet et simulation de trafic
+│   ├── securite.py      # Firewall, règles de filtrage, journal
+│   ├── moniteur.py      # Moniteur réseau et génération de rapport
+│   └── main.py          # Point d'entrée — menu interactif
 │
-├── rapport.pdf             # Rapport technique du groupe
-└── README.md               # Ce fichier (à compléter par le groupe)
+├── rapport.pdf          # Rapport technique du groupe
+└── README.md            # Ce fichier
 ```
 
 ---
 
-## Lancement
+## Instructions de lancement
+
+### Prérequis
+
+- **Python 3.x** installé sur votre machine
+- Aucune bibliothèque externe requise (uniquement la bibliothèque standard Python)
+
+### Lancer le simulateur
 
 ```bash
+# 1. Cloner le dépôt
+git clone https://github.com/tsalayannick/project_isj_ing3_oop.git
+cd project_isj_ing3_oop
+
+# 2. Lancer le simulateur
 python src/main.py
 ```
 
-> Python 3.8+ requis. Aucune dépendance externe.
+Le menu interactif s'affiche automatiquement dans le terminal.
 
 ---
 
-##  Workflow de soumission
+## Fonctionnalités implémentées
 
-### 1. Forker le dépôt
+### Module 1 — Modélisation du réseau ✅
 
-Cliquer sur **Fork** en haut à droite de cette page.
-Un seul membre du groupe effectue le fork.
+- Classe mère `Equipement` avec validation d'adresse IPv4
+- 6 types d'équipements : `Routeur`, `Switch`, `Serveur`, `Firewall`, `PointAccesWifi`, `Terminal`
+- Classe `Lien` avec bande passante (Mbps) et latence (ms)
+- Classe `Topologie` : conteneur central du réseau
+  - Ajout / suppression d'équipements
+  - Ajout de liens entre équipements
+  - Recherche d'équipement par nom
+  - Affichage complet de la topologie
 
-### 2. Cloner le fork
+### Module 2 — Simulation de trafic ✅
 
-```bash
-git clone https://github.com/<votre-compte>/project_isj_ing3_oop.git
-cd project_isj_ing3_oop
-```
+- Classe `Paquet` avec adresse source/destination, protocole (TCP/UDP/ICMP), taille et priorité
+- Algorithme de routage **Dijkstra** (latence minimale)
+- Transmission saut par saut à travers les équipements intermédiaires
+- Détection des destinations inatteignables
+- Statistiques : paquets envoyés, perdus, débit cumulé, temps de transit simulé
 
-### 3. Créer la branche du groupe
+### Module 3 — Sécurité et filtrage ✅
 
-Le nom de branche doit correspondre **exactement** à votre numéro de groupe :
+- Règles de filtrage par IP source, protocole et port destination
+- Journalisation de chaque décision avec horodatage (`datetime`)
+- Authentification login / mot de passe pour accéder à la configuration du firewall
+- Affichage du journal complet
 
-```bash
-git checkout -b group_1   # adapter : group_1, group_2, group_3 ...
-```
+### Module 4 — Surveillance et rapports ✅
 
-### 4. Développer et committer régulièrement
+- Classe `MoniteurReseau` collectant les statistiques du réseau
+- Suivi des paquets transmis / perdus par équipement
+- Taux d'utilisation des liens
+- Historique des 10 derniers paquets (`collections.deque`)
+- Génération du rapport d'exploitation dans `rapport_simnet.txt`
 
-```bash
-git add .
-git commit -m "feat: ajout de la classe Routeur et de la topologie"
-git push origin group_1
-```
+### Module 5 — Interface console interactive ✅
 
-> Un historique de commits régulier est attendu. Un seul commit massif
-> en fin de semaine sera pénalisé.
-
-### 5. Ouvrir une Merge Request
-
-Depuis votre fork, ouvrir une **Merge Request** vers la branche `main` du
-dépôt officiel `st9-8/project_isj_ing3_oop`.
-
-- **Titre :** `[Groupe X] SIMNet — NomDuGroupe`
-- **Description :** fonctionnalités implémentées, noms des membres, remarques éventuelles
-
-> Ne pas merger la Merge Request vous-même. Elle sera consultée et validée
-> par l'examinateur lors de la correction.
-
----
-
-## Modules fonctionnels
-
-| Module | Description |
-|--------|-------------|
-| 1 — Modélisation | Équipements réseau, topologie, liens |
-| 2 — Trafic | Paquets, routage saut par saut, statistiques |
-| 3 — Sécurité | Firewall, règles de filtrage, journal horodaté |
-| 4 — Surveillance | Moniteur réseau, métriques, export rapport |
-| 5 — Interface | Menu console interactif |
+- Menu interactif en boucle `while`
+- Ajout / suppression d'équipements et de liens
+- Envoi de paquets avec visualisation du parcours
+- Consultation du journal du firewall
+- Affichage des statistiques
+- Génération du rapport
+- Quitter proprement le simulateur
 
 ---
 
-## Groupes
+## Concepts POO utilisés
 
-| Branche | Groupe | Membres |
-|---------|--------|---------|
-| `group_1` | — | — |
-| `group_2` | — | — |
-| `group_3` | — | — |
-| `group_4` | — | — |
-| `group_5` | — | — |
-
-> Ce tableau sera mis à jour par l'examinateur au démarrage du projet.
+| Concept          | Application dans SIMNet                                      |
+|------------------|--------------------------------------------------------------|
+| **Héritage**     | `Routeur`, `Switch`, `Serveur`... héritent de `Equipement`  |
+| **Encapsulation**| Chaque classe gère ses propres données via ses méthodes      |
+| **Abstraction**  | `Equipement` modélise un équipement réseau générique         |
+| **Polymorphisme**| `afficher()` redéfinie différemment dans chaque sous-classe  |
 
 ---
 
-## Évaluation
+## Modules Python utilisés
 
-| Critère | Points |
-|---------|--------|
-| Fonctionnement du simulateur | 6 |
-| Qualité de la modélisation POO | 5 |
-| Couverture des concepts du cours | 4 |
-| Rapport technique | 3 |
-| Soutenance et maîtrise individuelle | 2 |
-| **Total** | **20** |
+Uniquement des modules de la **bibliothèque standard Python 3** :
+
+- `abc` — classes abstraites
+- `datetime` — horodatage du journal firewall
+- `collections` — `deque` pour l'historique des paquets
+- `os` — gestion des fichiers pour le rapport
 
 ---
 
-##  Examinateur
-
-**M. Stephane Fedim**  
-Institut Saint Jean - Parcours Ingénieur
-Année académique 2025-2026 · Semestre 2
+*Institut Saint Jean — Yaoundé, Cameroun — 2025/2026*
